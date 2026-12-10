@@ -1,0 +1,5 @@
+# Keep the intentionally self-contained application and long-form guide untouched.
+index.html
+docs/GUIDE.md
+vendor/
+download/

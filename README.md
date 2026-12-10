@@ -1,11 +1,11 @@
 # Paint by JAS.BLACK
 
-Version 4.55.2
+Version 4.55.2 · [Changelog](CHANGELOG.md)
 
 Drop in any picture and watch it painted in code, stroke by stroke, with the program writing itself underneath.
 Add a song and the painting follows its hits and sections; add stroke sounds and every stroke plays a note.
 Record it as an MP4 (in real time, or rendered frame by frame), save the code, an SVG, 4K / 8K PNGs, stills and covers.
-*window* (top of the out panel) opens the painting in a window of its own: drag it to a projector or a second screen
+_window_ (top of the out panel) opens the painting in a window of its own: drag it to a projector or a second screen
 and double-click it for full screen.
 
 Everything runs in the browser: pictures, songs and videos never leave the computer. No account, no server.
@@ -13,11 +13,11 @@ Best in Chrome, Edge or Brave on a desktop or laptop (Safari works too).
 
 **[Open it: paint.jas.black](https://paint.jas.black)** · **[The guide: every feature, how to use it](docs/GUIDE.md)**
 
-| | | |
-|---|---|---|
-| ![pencil](docs/examples/pencil.webp) | ![graffiti](docs/examples/graffiti.webp) | ![foam](docs/examples/foam.webp) |
+|                                        |                                                |                                        |
+| -------------------------------------- | ---------------------------------------------- | -------------------------------------- |
+| ![pencil](docs/examples/pencil.webp)   | ![graffiti](docs/examples/graffiti.webp)       | ![foam](docs/examples/foam.webp)       |
 | ![acrylic](docs/examples/acrylic.webp) | ![watercolour](docs/examples/watercolour.webp) | ![linocut](docs/examples/linocut.webp) |
-| ![riso](docs/examples/riso.webp) | ![bronze](docs/examples/bronze.webp) | ![hylics](docs/examples/hylics.webp) |
+| ![riso](docs/examples/riso.webp)       | ![bronze](docs/examples/bronze.webp)           | ![hylics](docs/examples/hylics.webp)   |
 
 ## Quick start
 
@@ -39,8 +39,11 @@ Best in Chrome, Edge or Brave on a desktop or laptop (Safari works too).
 - **From this folder**: double-click `index.html`. Everything works except the 3D input, which needs the online
   version.
 - **With Resolume** (Syphon / Spout in and out): a website can't reach other apps, so that is in the **local
-  version**, a free download for Mac and Windows: *resolume ↓* in the studio's out panel, or
+  version**, a free download for Mac and Windows: _resolume ↓_ in the studio's out panel, or
   `download/code-painter-local.zip`.
+
+On secure origins, the installed web app caches its shell and same-origin assets as they are fetched. The local-version
+ZIP, range-based media requests, and Google Fonts are not cached, so some features still need an online load.
 
 ## What's in here
 
@@ -55,9 +58,9 @@ Best in Chrome, Edge or Brave on a desktop or laptop (Safari works too).
 ## Credits
 
 The wet, pencil and charcoal styles use ideas from p5.brush by Alejandro Campos Uribe (MIT licence, https://github.com/acamposuribe/p5.brush: stamped brush lines with a pressure profile) and Tyler Hobbs' watercolour method (a fractal-edged outline stacked in transparent layers), written again for this painter.
-The *hylics* style is inspired by the claymation graphics of Mason Lindroth's game Hylics.
+The _hylics_ style is inspired by the claymation graphics of Mason Lindroth's game Hylics.
 The relief materials (clay, ceramic, stone, foam, beads, puffy, terrazzo, metal, chrome, pewter, copper, gold, bronze) are inspired by the relief brushes of Vooolume by krftoools; they are written from scratch for this painter (a height map lit in WebGL 2).
-The oil, acrylic and palette-knife paints are a bristle brush laid into the same height map: each bristle carries its own colour and ridge and runs dry towards the end of the stroke. Oil drags the wet paint already there along with it and a knife scrapes over the high spots, after the paint simulation of David Li's *paint* (MIT licence, https://github.com/dli/paint); p5.brush and MyPaint (libmypaint, ISC) showed how a stamped line is laid down progressively.
+The oil, acrylic and palette-knife paints are a bristle brush laid into the same height map: each bristle carries its own colour and ridge and runs dry towards the end of the stroke. Oil drags the wet paint already there along with it and a knife scrapes over the high spots, after the paint simulation of David Li's _paint_ (MIT licence, https://github.com/dli/paint); p5.brush and MyPaint (libmypaint, ISC) showed how a stamped line is laid down progressively.
 
 © JAS.BLACK. All rights reserved.
 
