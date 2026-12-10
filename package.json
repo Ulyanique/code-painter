@@ -1,0 +1,19 @@
+{
+  "name": "code-painter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "python3 scripts/check_project.py && node --input-type=module --check < viewer3d.js && node --check service-worker.js && node --check playwright.config.js && node --check scripts/test-server.mjs",
+    "lint": "eslint viewer3d.js service-worker.js playwright.config.js scripts/test-server.mjs tests/e2e/studio.spec.js",
+    "format:check": "prettier --check README.md CHANGELOG.md playwright.config.js scripts/test-server.mjs tests/e2e/studio.spec.js",
+    "test:e2e": "playwright test",
+    "test": "npm run check && npm run lint && npm run format:check && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}

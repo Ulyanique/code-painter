@@ -10,6 +10,8 @@
 <meta property="og:title" content="Paint - JAS.BLACK">
 <meta property="og:description" content="Paint any picture in code: every stroke is a line of code, written live as it paints. Free, in your browser.">
 <meta property="og:url" content="https://paint.jas.black/">
+<link rel="canonical" href="https://paint.jas.black/">
+<meta name="robots" content="index,follow">
 <meta property="og:image" content="https://paint.jas.black/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,8 +29,25 @@
 <meta name="theme-color" content="#0f0f13">
 <meta name="apple-mobile-web-app-title" content="Paint">
 <meta name="description" content="Drop in any picture and watch it painted in code, stroke by stroke. Add a song and the painting follows it. Everything runs in your browser.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Paint by JAS.BLACK",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "url": "https://paint.jas.black/",
+  "description": "Paint any picture in code, stroke by stroke, in your browser.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* light / dark: the whole console; the stage itself stays dark */
@@ -608,6 +627,13 @@
 </style>
 </head>
 <body data-ui="dark" data-layout="landscape">
+<noscript>
+  <main style="position:fixed;inset:0;z-index:99999;overflow:auto;background:#121314;color:#eee;padding:2rem;font:16px/1.6 system-ui,sans-serif">
+    <h1>Paint needs JavaScript</h1>
+    <p>Enable JavaScript to use the studio. Your pictures and songs stay in your browser; they are not uploaded.</p>
+    <p><a href="docs/GUIDE.md" style="color:#39ff88">Read the guide</a></p>
+  </main>
+</noscript>
 <svg id="gradesvg" width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true"></svg>
 <div id="app">
 
@@ -1674,7 +1700,7 @@ window.MP4REC = (() => {
 <script>
 'use strict';
 // ─────────────────────────────────────────────────────────────
-//  Paint by JAS.BLACK — studio. Version 4.55.2 (see CHANGELOG.md in the release zip).
+//  Paint by JAS.BLACK — studio. Version 4.55.2 (see CHANGELOG.md).
 //  Auto-paint: any image -> painter-worker.js rebuilds it shape by shape;
 //              every shape is a line of code (E/B/T/R/S calls on a tiny runtime).
 //  Replay:     a hand-coded piece (recreate/pieces/sNN.js) re-run op by op in
@@ -15913,6 +15939,15 @@ window.STUDIO = { S, AU, OFF, VEC, WC, OIL, boltFire, BOLT, LDANCE, tagFile, rea
   d.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); }); // the tool's shortcuts stay quiet
   for (const id of ['phguide', 'guidebtn']) { const k = document.getElementById(id); if (k) k.addEventListener('click', open); }
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(error => {
+      console.warn('Offline app shell could not be registered:', error);
+    });
+  }, { once: true });
+}
 </script>
 </body>
 </html>
