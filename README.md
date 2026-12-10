@@ -55,6 +55,19 @@ ZIP, range-based media requests, and Google Fonts are not cached, so some featur
 - `studio/index.html`: forwards old links (…/studio/) to the studio
 - `docs/`: the guide and the example pictures
 
+## Development checks
+
+With Node.js and Python 3 installed, install the dependencies and Playwright's Chromium browser, then run the full checks:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The browser tests open the studio, paint its built-in demo, import a small PNG fixture, and verify a PNG export.
+If Chromium is already installed at a custom path, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` before running `npm test`.
+
 ## Credits
 
 The wet, pencil and charcoal styles use ideas from p5.brush by Alejandro Campos Uribe (MIT licence, https://github.com/acamposuribe/p5.brush: stamped brush lines with a pressure profile) and Tyler Hobbs' watercolour method (a fractal-edged outline stacked in transparent layers), written again for this painter.
